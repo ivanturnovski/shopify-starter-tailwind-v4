@@ -1,0 +1,31 @@
+<div
+  data-section-type="index-hero"
+  data-section-id="{{ section.id }}"
+  class="index-hero index-hero-{{ section.id }}"
+>
+  Index Hero
+</div>
+
+{% schema %}
+{
+  "name": "Index Hero",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["index"]
+  },
+
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Index Hero"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Index Hero"
+    }
+  ]
+}
+{% endschema %}

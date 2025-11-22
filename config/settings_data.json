@@ -1,0 +1,20 @@
+{
+  "current": {
+    "favicon": "shopify:\/\/shop_images\/4883_westport_stemless_martini.jpg",
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+        }
+      }
+    },
+    "content_for_index": [
+
+    ]
+  }
+}

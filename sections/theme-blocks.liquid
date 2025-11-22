@@ -1,0 +1,19 @@
+<div class="">{% content_for 'block', type: 'text', id: 'text' %}</div>
+<div class="">{% content_for 'block', type: 'html', id: 'html' %}</div>
+<div class="">{% content_for 'blocks' %}</div>
+{% schema %}
+  {
+    "name": "Theme Blocks",
+    "blocks": [
+      {
+        "type": "@theme"
+      }
+    ],
+    "settings": [],
+    "presets": [
+      {
+        "name": "Theme Blocks"
+      }
+    ]
+  }
+{% endschema %}

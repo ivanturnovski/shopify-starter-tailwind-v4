@@ -1,0 +1,43 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "48eafc3d-f91e-48e2-91ea-332407d353ab": {
+      "type": "index-hero",
+      "settings": {
+        "title": "Index Hero"
+      }
+    },
+    "theme_blocks_af3PtA": {
+      "type": "theme-blocks",
+      "blocks": {
+        "text": {
+          "type": "text",
+          "static": true,
+          "settings": {
+            "text": "Theme Blocks Start"
+          }
+        },
+        "html": {
+          "type": "html",
+          "static": true,
+          "settings": {
+            "html": ""
+          }
+        }
+      },
+      "settings": {}
+    }
+  },
+  "order": [
+    "48eafc3d-f91e-48e2-91ea-332407d353ab",
+    "theme_blocks_af3PtA"
+  ]
+}

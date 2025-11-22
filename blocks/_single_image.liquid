@@ -1,0 +1,34 @@
+{% liquid
+  assign single_image = block.settings.single_image
+  assign image_width = block.settings.image_width
+  if image_width == blank or image_width == 0
+    assign image_width = 600
+  endif
+%}
+{% if single_image != blank %}
+  {{ single_image | image_url: width: image_width | image_tag }}
+{% endif %}
+
+{% schema %}
+  {
+    "name": "Single Image",
+    "settings": [
+      {
+        "type": "image_picker",
+        "label": "Select Image",
+        "id": "single_image"
+      },
+      {
+        "type": "number",
+        "label": "Width",
+        "default": 600,
+        "id": "image_width"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Single Image"
+      }
+    ]
+  }
+{% endschema %}

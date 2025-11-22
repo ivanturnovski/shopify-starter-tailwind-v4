@@ -1,0 +1,4 @@
+[environments.dev]
+store = "ivanturnovski.myshopify.com"
+path = "."
+theme-editor-sync = true

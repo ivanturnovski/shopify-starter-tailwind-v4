@@ -23,9 +23,15 @@
       <meta name="description" content="{{ page_description | escape }}">
     {% endif %}
 
+    {% render 'fonts' %}
     {% render 'theme-breakpoints' %}
     {{ 'tailwind.output.css' | asset_url | stylesheet_tag }}
-
+    <style>
+      :root {
+        --color-primary: {{ settings.color_primary }};
+        --color-secondary: {{ settings.color_secondary }};
+      }
+    </style>
     <!-- header hook for Shopify plugins -->
     {{ content_for_header }}
   </head>

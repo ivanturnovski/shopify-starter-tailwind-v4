@@ -1,0 +1,48 @@
+{{ 'Gilroy-Light.static.ttf' | asset_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
+{{ 'Gilroy-Regular.static.ttf' | asset_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
+{{ 'Gilroy-Medium.static.ttf' | asset_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
+{{ 'Gilroy-SemiBold.static.ttf' | asset_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
+{{ 'Gilroy-Bold.static.ttf' | asset_url | preload_tag: as: 'font', crossorigin: 'anonymous' }}
+
+{% style %}
+  @font-face {
+    font-family: 'Gilroy-Light';
+    font-display: swap;
+    font-weight: normal;
+    src: local('Gilroy-Light'),
+      url("{{ 'Gilroy-Light.static.ttf' | asset_url }}")
+        format('truetype');
+  }
+  @font-face {
+    font-family: 'Gilroy-Regular';
+    font-display: swap;
+    font-weight: normal;
+    src: local('Gilroy-Regular'),
+      url("{{ 'Gilroy-Regular.static.ttf' | asset_url }}")
+        format('truetype');
+  }
+  @font-face {
+    font-family: 'Gilroy-Medium';
+    font-display: swap;
+    font-weight: normal;
+    src: local('Gilroy-Medium'),
+      url("{{ 'Gilroy-Medium.static.ttf' | asset_url }}")
+        format('truetype');
+  }
+  @font-face {
+    font-family: 'Gilroy-SemiBold';
+    font-display: swap;
+    font-weight: normal;
+    src: local('Gilroy-SemiBold'),
+      url("{{ 'Gilroy-SemiBold.static.ttf' | asset_url }}")
+        format('truetype');
+  }
+  @font-face {
+    font-family: 'Gilroy-Bold';
+    font-display: swap;
+    font-weight: normal;
+    src: local('Gilroy-Bold'),
+      url("{{ 'Gilroy-Bold.static.ttf' | asset_url }}")
+        format('truetype');
+  }
+{% endstyle %}

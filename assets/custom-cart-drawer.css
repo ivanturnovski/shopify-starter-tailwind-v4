@@ -1,0 +1,127 @@
+/* DRAWER */
+
+.custom-cart-drawer-open {
+  overflow: hidden;
+}
+
+.custom-cart-drawer-container {
+  visibility: hidden;
+  opacity: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  transition:
+    visibility 0.3s ease-in-out,
+    opacity 0.3s ease-in-out;
+}
+
+.custom-cart-drawer-container[open] {
+  visibility: visible;
+  opacity: 1;
+}
+
+.custom-cart-drawer {
+  padding: 10px;
+}
+
+.custom-cart-drawer-overlay {
+  display: block !important;
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  transition:
+    visibility 0.3s ease-in-out,
+    opacity 0.3s ease-in-out;
+}
+
+.custom-cart-drawer-container[open] .custom-cart-drawer-overlay {
+  visibility: visible;
+  opacity: 1;
+}
+
+.custom-cart-drawer {
+  position: fixed;
+  background-color: white;
+  z-index: 10;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 400px;
+  transform: translateX(100%);
+  transition: transform 0.3s ease-in-out;
+}
+
+.custom-cart-drawer-container[open] .custom-cart-drawer {
+  transform: translateX(0);
+}
+
+.custom-cart-drawer__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.custom-cart-drawer__header h2,
+.custom-cart-drawer__header h3 {
+  margin: 0;
+}
+
+.custom-cart-drawer__close {
+  margin-bottom: 0;
+}
+
+.custom-cart-drawer__item-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.custom-cart-drawer__footer .button {
+  width: 100%;
+}
+
+.custom-cart-drawer .quantity {
+  min-height: 0;
+}
+
+.custom-cart-drawer__item-actions .link {
+  width: 100%;
+  text-align: right;
+}
+
+.custom-cart-drawer__note {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.custom-cart-drawer .cart-empty {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  text-align: center;
+}
+
+.cart-item-count {
+  background-color: #000;
+  color: #ffffff;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

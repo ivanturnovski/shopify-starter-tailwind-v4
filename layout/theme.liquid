@@ -28,7 +28,8 @@
         "imports": {
           "@theme/variant-selector": "{{ 'variant-selector.js' | asset_url }}",
           "@theme/shopify-format-money": "{{ 'shopify-format-money.js' | asset_url }}",
-          "@theme/quantity-selector": "{{ 'quantity-selector.js' | asset_url }}"
+          "@theme/quantity-selector": "{{ 'quantity-selector.js' | asset_url }}",
+          "@theme/cart-drawer": "{{ 'cart-drawer.js' | asset_url }}"
         }
       }
     </script>
@@ -40,6 +41,14 @@
     <link
       rel="modulepreload"
       href="{{ 'shopify-format-money.js' | asset_url }}"
+    >
+    <link
+      rel="modulepreload"
+      href="{{ 'quantity-selector.js' | asset_url }}"
+    >
+    <link
+      rel="modulepreload"
+      href="{{ 'cart-drawer.js' | asset_url }}"
     >
 
     {% render 'fonts' %}
@@ -62,15 +71,18 @@
       {% endunless %}
     >
       {% sections 'header-group' %}
+      {% section 'custom-cart-count' %}
 
       <main id="main" role="main">
         {{ content_for_layout }}
       </main>
 
       {% sections 'footer-group' %}
+      {% section 'cart-drawer' %}
     </div>
 
-    <!-- webpack bundle -->
-    <script src="{{ 'bundle.js' | asset_url }}" defer="defer"></script>
+    <script type="module">
+      import CartDrawer from '@theme/cart-drawer';
+    </script>
   </body>
 </html>

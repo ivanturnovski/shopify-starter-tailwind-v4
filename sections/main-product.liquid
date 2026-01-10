@@ -17,21 +17,23 @@
           </span>
 
         {% when 'add_to_cart' %}
-          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-          <input type="hidden" name="quantity" value="1">
-          <button
-            type="submit"
-            class="button {% unless product.selected_or_first_available_variant.available %}button--disabled{% endunless %}"
-            {% unless product.selected_or_first_available_variant.available %}
-              disabled
-            {% endunless %}
-          >
-            {% if product.selected_or_first_available_variant.available %}
-              Add to cart
-            {% else %}
-              Sold out
-            {% endif %}
-          </button>
+          <atc-button>
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            <input type="hidden" name="quantity" value="1">
+            <button
+              type="submit"
+              class="button {% unless product.selected_or_first_available_variant.available %}button--disabled{% endunless %}"
+              {% unless product.selected_or_first_available_variant.available %}
+                disabled
+              {% endunless %}
+            >
+              {% if product.selected_or_first_available_variant.available %}
+                Add to cart
+              {% else %}
+                Sold out
+              {% endif %}
+            </button>
+          </atc-button>
 
         {% when 'quantity_selector' %}
           <quantity-selector

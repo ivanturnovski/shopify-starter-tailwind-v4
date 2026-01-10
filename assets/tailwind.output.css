@@ -251,9 +251,6 @@
   .text-center {
     text-align: center;
   }
-  .font-gilroy-bold {
-    font-family: var(--font-gilroy-bold);
-  }
   .font-gilroy-regular {
     font-family: var(--font-gilroy-regular);
   }
@@ -267,6 +264,10 @@
   .leading-\[14px\] {
     --tw-leading: 14px;
     line-height: 14px;
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
   }
   .capitalize {
     text-transform: capitalize;
@@ -342,21 +343,21 @@
   syntax: "*";
   inherits: false;
 }
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
 @property --tw-outline-style {
   syntax: "*";
   inherits: false;
   initial-value: solid;
 }
-@property --tw-font-weight {
-  syntax: "*";
-  inherits: false;
-}
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
       --tw-leading: initial;
-      --tw-outline-style: solid;
       --tw-font-weight: initial;
+      --tw-outline-style: solid;
     }
   }
 }

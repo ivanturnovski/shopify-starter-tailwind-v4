@@ -14,6 +14,7 @@ export default class VariantSelector extends HTMLElement {
     this.variants = JSON.parse(
       document.querySelector("#product-variants")?.textContent || "{}",
     );
+    this.idInput = this.closest("form")?.querySelector("input[name='id']");
     this.selectors = this.querySelectorAll("input[type='radio']");
 
     this.handleChange = this.handleChange.bind(this);
@@ -48,6 +49,7 @@ export default class VariantSelector extends HTMLElement {
     });
 
     console.log(matchedVariant);
+    this.idInput.value = matchedVariant.id;
     this.updateURL(matchedVariant.id);
     this.updateVariants(matchedVariant.id);
     this.updatePrice(matchedVariant.price);

@@ -11,6 +11,42 @@
   "sections": {
     "main": {
       "type": "main-product",
+      "blocks": {
+        "title_CkGjYh": {
+          "type": "title",
+          "settings": {
+            "title": ""
+          }
+        },
+        "price_zYAwiH": {
+          "type": "price",
+          "settings": {}
+        },
+        "inventory_RnVPk4": {
+          "type": "inventory",
+          "settings": {}
+        },
+        "add_to_cart_jgmJEH": {
+          "type": "add_to_cart",
+          "settings": {}
+        },
+        "quantity_selector_U3XAa9": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "variant_selector_Qw3yJz": {
+          "type": "variant_selector",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title_CkGjYh",
+        "price_zYAwiH",
+        "inventory_RnVPk4",
+        "add_to_cart_jgmJEH",
+        "quantity_selector_U3XAa9",
+        "variant_selector_Qw3yJz"
+      ],
       "settings": {}
     }
   },

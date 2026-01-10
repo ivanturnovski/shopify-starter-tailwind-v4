@@ -18,9 +18,7 @@
     --default-mono-font-family: var(--font-mono);
     --color-primary: var(--color-primary);
     --color-secondary: var(--color-secondary);
-    --font-gilroy-light: "Gilroy-Light", sans-serif;
     --font-gilroy-regular: "Gilroy-Regular", sans-serif;
-    --font-gilroy-semibold: "Gilroy-SemiBold", sans-serif;
     --font-gilroy-bold: "Gilroy-Bold", sans-serif;
   }
 }
@@ -176,8 +174,19 @@
   .\@container {
     container-type: inline-size;
   }
+  .relative {
+    position: relative;
+  }
   .static {
     position: static;
+  }
+  .flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .\!block {
+    display: block !important;
   }
   .block {
     display: block;
@@ -188,11 +197,23 @@
   .flex {
     display: flex;
   }
+  .hidden {
+    display: none;
+  }
   .h-10 {
     height: calc(var(--spacing) * 10);
   }
+  .h-\[30px\] {
+    height: 30px;
+  }
+  .h-\[43px\] {
+    height: 43px;
+  }
   .min-h-screen {
     min-height: 100vh;
+  }
+  .w-\[43px\] {
+    width: 43px;
   }
   .flex-1 {
     flex: 1;
@@ -200,20 +221,41 @@
   .flex-col {
     flex-direction: column;
   }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
   .overflow-y-scroll {
     overflow-y: scroll;
+  }
+  .bg-cover {
+    background-size: cover;
+  }
+  .bg-center {
+    background-position: center;
+  }
+  .bg-no-repeat {
+    background-repeat: no-repeat;
+  }
+  .text-center {
+    text-align: center;
   }
   .font-gilroy-bold {
     font-family: var(--font-gilroy-bold);
   }
-  .font-gilroy-light {
-    font-family: var(--font-gilroy-light);
-  }
   .font-gilroy-regular {
     font-family: var(--font-gilroy-regular);
-  }
-  .font-gilroy-semibold {
-    font-family: var(--font-gilroy-semibold);
   }
   .font-sans {
     font-family: var(--font-sans);
@@ -221,6 +263,25 @@
   .text-2xl {
     font-size: var(--text-2xl);
     line-height: var(--tw-leading, var(--text-2xl--line-height));
+  }
+  .leading-\[14px\] {
+    --tw-leading: 14px;
+    line-height: 14px;
+  }
+  .capitalize {
+    text-transform: capitalize;
+  }
+  .opacity-40 {
+    opacity: 40%;
+  }
+  .mix-blend-multiply {
+    mix-blend-mode: multiply;
+  }
+  .peer-checked\:outline-2 {
+    &:is(:where(.peer):checked ~ *) {
+      outline-style: var(--tw-outline-style);
+      outline-width: 2px;
+    }
   }
   .xs\:bg-primary {
     @media (width >= 320px) {
@@ -235,6 +296,25 @@
   .lg\:bg-red-200 {
     @media (width >= 64rem) {
       background-color: var(--color-red-200);
+    }
+  }
+  .lg\:hover\:cursor-pointer {
+    @media (width >= 64rem) {
+      &:hover {
+        @media (hover: hover) {
+          cursor: pointer;
+        }
+      }
+    }
+  }
+  .xl\:h-\[88px\] {
+    @media (width >= 80rem) {
+      height: 88px;
+    }
+  }
+  .xl\:w-\[88px\] {
+    @media (width >= 80rem) {
+      width: 88px;
     }
   }
 }
@@ -258,6 +338,15 @@
     color: var(--color-white);
   }
 }
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
 @property --tw-font-weight {
   syntax: "*";
   inherits: false;
@@ -265,6 +354,8 @@
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
+      --tw-leading: initial;
+      --tw-outline-style: solid;
       --tw-font-weight: initial;
     }
   }

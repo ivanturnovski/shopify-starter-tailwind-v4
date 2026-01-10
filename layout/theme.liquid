@@ -23,6 +23,24 @@
       <meta name="description" content="{{ page_description | escape }}">
     {% endif %}
 
+    <script type="importmap">
+      {
+        "imports": {
+          "@theme/variant-selector": "{{ 'variant-selector.js' | asset_url }}",
+          "@theme/shopify-format-money": "{{ 'shopify-format-money.js' | asset_url }}"
+        }
+      }
+    </script>
+
+    <link
+      rel="modulepreload"
+      href="{{ 'variant-selector.js' | asset_url }}"
+    >
+    <link
+      rel="modulepreload"
+      href="{{ 'shopify-format-money.js' | asset_url }}"
+    >
+
     {% render 'fonts' %}
     {% render 'theme-breakpoints' %}
     {{ 'tailwind.output.css' | asset_url | stylesheet_tag }}

@@ -1,4 +1,4 @@
 [environments.dev]
-store = "ivanturnovski.myshopify.com"
+store = "go-nipples-staging.myshopify.com"
 path = "."
 theme-editor-sync = true

@@ -1,3 +1,57 @@
+<script type="module">
+  import VariantSelector from '@theme/variant-selector';
+</script>
 <section class="product__main">
-    product
+  <div class="" id="product-price">{{ product.selected_or_first_available_variant.price | money }}</div>
+
+  <div id="variant-selector">
+    <variant-selector class="flex flex-col gap-4" data-section-id="{{ section.id }}">
+      {% for option in product.options_with_values %}
+        <fieldset class="flex flex-wrap gap-2">
+          <div class="flex gap-2">
+            {% for value in option.values %}
+              <div class="flex">
+                <label
+                  for="{{ option.name | handleize }}-{{ value | handleize }}-{{ product.handle }}-{{ section.id }}"
+                  class="option-label animate-default rounded-2 us:w-[50px] 4xl:w-[104px] flex-center flex w-[43px] flex-col gap-2 text-center capitalize lg:hover:cursor-pointer xl:w-[88px] {% unless value.available %} opacity-40 {% endunless %}"
+                >
+                  <input
+                    class="peer hidden"
+                    {% if option.selected_value == value %}
+                      checked
+                    {% endif %}
+                    type="radio"
+                    name="{{ option.name }}-{{ product.handle }}"
+                    value="{{value}}"
+                    id="{{ option.name | handleize }}-{{ value | handleize }}-{{ product.handle }}-{{ section.id }}"
+                  >
+                  <div class="peer-checked:outline-light-medium-gray rounded-2 relative peer-checked:outline-2">
+                    {% if option.name == 'Color' %}
+                      <div
+                        class="us:w-[50px] us:h-[50px] bg-light-gray rounded-2 4xl:w-[104px] 4xl:h-[104px] !block h-[43px] w-[43px] bg-cover bg-center bg-no-repeat mix-blend-multiply xl:h-[88px] xl:w-[88px]"
+                        style="background-image: url({{ value.swatch.image |  image_url: width: 600 }})"
+                      ></div>
+                    {% else %}
+                      <span class="option-label text-3 text-Secondary flex h-[30px] items-center justify-center leading-[14px]">
+                        {{- value -}}
+                      </span>
+                    {% endif %}
+                  </div>
+                  {% if option.name == 'Color' %}
+                    <span class="option-label text-3 text-Secondary leading-[14px]">
+                      {{- value -}}
+                    </span>
+                  {% endif %}
+                </label>
+              </div>
+            {% endfor %}
+          </div>
+        </fieldset>
+      {% endfor %}
+    </variant-selector>
+  </div>
 </section>
+
+<script id="product-variants">
+  {{- product.variants | json -}}
+</script>
